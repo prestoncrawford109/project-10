@@ -1,0 +1,97 @@
+<!-- Student Name: Preston Crawford -->
+<!-- Date: 3/29/2026 -->
+
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Project 10 - Login</title>
+		<meta charset="utf-8">
+		<link rel="stylesheet" type="text/css" href="css/w10mp.css">
+	</head>
+	
+	<body>
+		<div id="wrapper">
+			<header>
+				<h1>Login Page</h1>
+			</header><br><br>
+			
+			<nav>			
+				<a href="login.html">Login</a>&nbsp;&nbsp;&nbsp;&nbsp;
+				<a href="cart.html">Shopping Cart</a>&nbsp;&nbsp;&nbsp;&nbsp;
+				<a href="checkout.html">Checkout</a>			
+			</nav><br><br>
+			
+			<main>	
+				<!-- Error message display area -->
+				<p id="errorMsg" style="color:red; font-weight:bold; text-align:center;"></p>
+
+				<!-- The login form begins -->
+				<form name="loginForm" id="loginForm" method="post" action="">
+					<label for="username">Username:</label>
+					<input type="text" name="username" id="username"> *
+					
+					<label for="password">Password:</label>
+					<input type="password" name="password" id="password"> *
+					
+					<!-- Hidden field stores the valid password -->
+					<input type="hidden" name="hold" id="hold" value="Pass1$">
+					
+					<label for="submit"></label>
+					<input type="submit" name="submit" id="submit" value="Sign In">
+					
+					<label for="reset"></label>
+					<input type="reset" name="reset" id="reset" value="Reset">
+					
+					<label></label>
+					<a href="mailto:first@last.com">Forgot password?</a>
+				</form>
+				<!-- The login form ends -->
+			</main>
+		</div>
+
+		<script>
+			// Get form elements
+			const loginForm = document.getElementById("loginForm");
+			const usernameField = document.getElementById("username");
+			const passwordField = document.getElementById("password");
+			const holdField = document.getElementById("hold");
+			const errorMsg = document.getElementById("errorMsg");
+
+			// Handle Sign In button click (form submit event)
+			loginForm.addEventListener("submit", function(event) {
+				// Prevent default form submission so we can validate first
+				event.preventDefault();
+
+				const enteredUsername = usernameField.value.trim();
+				const enteredPassword = passwordField.value;
+				const validPassword = holdField.value;
+
+				// Task 1: Check if fields are empty
+				if (enteredUsername === "") {
+					errorMsg.textContent = "Please enter your username.";
+					usernameField.focus();
+					return;
+				}
+
+				if (enteredPassword === "") {
+					errorMsg.textContent = "Please enter your password.";
+					passwordField.focus();
+					return;
+				}
+
+				// Task 2: Validate password against hidden field value
+				if (enteredPassword !== validPassword) {
+					errorMsg.textContent =
+						"Re-enter the password or click the 'Forgot password?' link to contact our tech support to reset your password.";
+					passwordField.value = "";
+					passwordField.focus();
+					return;
+				}
+
+				// Password is correct: save username to localStorage and go to cart
+				localStorage.setItem("username", enteredUsername);
+				window.location.href = "cart.html";
+			});
+		</script>
+	</body>
+</html>
